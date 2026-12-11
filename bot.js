@@ -2,12 +2,29 @@ const mineflayer = require('mineflayer');
 const config = require('./config.json');
 
 // Env vars override config.json (used on Render and other hosts).
-if (process.env.BOT_HOST) config.serverHost = process.env.BOT_HOST;
-if (process.env.BOT_PORT) config.serverPort = Number(process.env.BOT_PORT);
-if (process.env.BOT_USERNAME) config.botUsername = process.env.BOT_USERNAME;
-if (process.env.BOT_CHUNK) config.botChunk = Number(process.env.BOT_CHUNK);
-if (process.env.BOT_NIGHT_SLEEP) config.nightSleep = process.env.BOT_NIGHT_SLEEP === 'true';
-if (process.env.BOT_VERSION) config.version = process.env.BOT_VERSION;
+function envTrimmed (name) {
+  const value = process.env[name];
+  return value ? value.trim() || undefined : undefined;
+}
+
+if (envTrimmed('BOT_HOST')) config.serverHost = envTrimmed('BOT_HOST');
+if (envTrimmed('BOT_PORT')) config.serverPort = Number(envTrimmed('BOT_PORT'));
+if (envTrimmed('BOT_USERNAME')) config.botUsername = envTrimmed('BOT_USERNAME');
+if (envTrimmed('BOT_CHUNK')) config.botChunk = Number(envTrimmed('BOT_CHUNK'));
+if (envTrimmed('BOT_NIGHT_SLEEP')) config.nightSleep = envTrimmed('BOT_NIGHT_SLEEP') === 'true';
+if (envTrimmed('BOT_VERSION')) {
+  const botVersion = envTrimmed('BOT_VERSION');
+  config.version = /^\d+$/.test(botVersion) ? Number(botVersion) : botVersion;
+}
+
+console.log('[config] ' + JSON.stringify({
+  host: config.serverHost,
+  port: config.serverPort,
+  username: config.botUsername,
+  version: config.version || false,
+  chunk: config.botChunk,
+  nightSleep: Boolean(config.nightSleep)
+}));
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
