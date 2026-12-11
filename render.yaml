@@ -13,7 +13,7 @@ services:
       - key: BOT_PORT
         sync: false
       - key: BOT_USERNAME
-        value: "ArjunPlays"
+        value: "Musafir06"
       - key: BOT_CHUNK
         value: "2"
       - key: BOT_NIGHT_SLEEP

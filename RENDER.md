@@ -9,7 +9,7 @@ the free instance never spins down.
 - Software: Paper 26.3 with **ViaVersion** installed (the bot connects as
   version 26.1, ViaVersion translates it to the server version)
 - **Cracked mode ON** (the bot logs in with offline auth)
-- **Whitelist ON**, with the bot username (`ArjunPlays`) added
+- **Whitelist ON**, with the bot username (`Musafir06`) added
 
 ## Deploy on Render
 
