@@ -6,8 +6,11 @@ the free instance never spins down.
 
 ## Server-side prerequisites (Aternos)
 
-- Software: Paper 26.3 with **ViaVersion** installed (the bot connects as
-  version 26.1, ViaVersion translates it to the server version)
+- Software: Paper 26.3. The bot connects natively as 26.3 using the
+  `suisarbre` fork stack (mineflayer / node-minecraft-protocol /
+  prismarine-chunk / prismarine-physics `port-26.3` branches) plus the
+  26.3 protocol data merged by `scripts/patch-26.3.js` at install time.
+  ViaVersion is not required for the bot.
 - **Cracked mode ON** (the bot logs in with offline auth)
 - **Whitelist ON**, with the bot username (`Musafir06`) added
 
@@ -31,9 +34,11 @@ the free instance never spins down.
 
 ## Notes
 
-- `BOT_VERSION=26.1` is set in `render.yaml` because the bot libraries do not
-  have protocol data for the server's 26.3 yet; ViaVersion handles the
-  translation.
+- `BOT_VERSION=26.3` is set in `render.yaml`. The upstream libraries do not
+  ship 26.3 data yet (PrismarineJS/minecraft-data#1345 is still open), so the
+  exact fork commits are pinned in `package.json` and
+  `scripts/patch-26.3.js` merges the 26.3 data into the installed
+  `minecraft-data` package during `npm install`.
 - `BOT_NIGHT_SLEEP=false` keeps the bot connected all night.
 - Changing the in-game name later: update `BOT_USERNAME` in Render env vars
   (and the Aternos whitelist).

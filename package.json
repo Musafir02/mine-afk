@@ -4,15 +4,20 @@
   "description": "An AFK bot that moves on-site to keep Aternos servers open 24/7. Not only for Aternos but also applies for different services.",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "postinstall": "node scripts/patch-26.3.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "author": "nuekkis",
   "license": "MIT",
   "dependencies": {
-    "mineflayer": "^4.37.1"
+    "mineflayer": "github:suisarbre/mineflayer#ad4af12611fd55309bb387b2b416212bffb0eddf"
+  },
+  "overrides": {
+    "minecraft-protocol": "github:suisarbre/node-minecraft-protocol#3473413d32ee09af55aa77579000391be3bb9753",
+    "prismarine-chunk": "github:suisarbre/prismarine-chunk#a96fd7050163b5ae3cbce240deab453a03cd3bc2",
+    "prismarine-physics": "github:suisarbre/prismarine-physics#e641ceb574e42e8a3cdc8cecbcf2c0d2bf5d729b"
   }
 }
-  

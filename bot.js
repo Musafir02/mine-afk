@@ -271,7 +271,7 @@ function createBot() {
     let teleportConfirms = 0;
     currentBot._client.write = (name, packet) => {
       const result = writePacket(name, packet);
-      if (sendsClientTickEndPacket && currentBot._client.state === 'play' && ['position', 'position_look', 'look', 'flying'].includes(name)) {
+      if (false && sendsClientTickEndPacket && currentBot._client.state === 'play' && ['position', 'position_look', 'look', 'flying'].includes(name)) {
         writePacket('tick_end', {});
         supplementedPackets += 1;
         if (supplementedPackets <= 3) {
