@@ -13,7 +13,7 @@ if (envTrimmed('BOT_USERNAME')) config.botUsername = envTrimmed('BOT_USERNAME');
 if (envTrimmed('BOT_CHUNK')) config.botChunk = Number(envTrimmed('BOT_CHUNK'));
 if (envTrimmed('BOT_NIGHT_SLEEP')) config.nightSleep = envTrimmed('BOT_NIGHT_SLEEP') === 'true';
 if (envTrimmed('BOT_VERSION')) {
-  const botVersion = envTrimmed('BOT_VERSION');
+  const botVersion = envTrimmed('BOT_VERSION').split(/\s+/)[0];
   config.version = /^\d+$/.test(botVersion) ? Number(botVersion) : botVersion;
 }
 
