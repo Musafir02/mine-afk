@@ -1,0 +1,39 @@
+# Render deploy (24/7 AFK bot)
+
+This fork runs the bot behind a tiny HTTP keep-alive server so it works on
+Render's free **Web Service**. An uptime monitor pings it every 5 minutes so
+the free instance never spins down.
+
+## Server-side prerequisites (Aternos)
+
+- Software: Paper 26.3 with **ViaVersion** installed (the bot connects as
+  version 26.1, ViaVersion translates it to the server version)
+- **Cracked mode ON** (the bot logs in with offline auth)
+- **Whitelist ON**, with the bot username (`ArjunPlays`) added
+
+## Deploy on Render
+
+1. Create a free account at https://render.com (sign in with GitHub).
+2. **New + → Blueprint** → select this repository (`Musafir02/mine-afk`).
+3. Render reads `render.yaml`. When prompted, fill in:
+   - `BOT_HOST` — your Aternos address host (e.g. `TheemSMP-xxxx.aternos.me`)
+   - `BOT_PORT` — your Aternos address port (shown on the server page)
+4. Apply the blueprint. The service builds (`npm install`) and starts with
+   `node index.js`. Logs should show `[keepalive] HTTP server listening`
+   followed by the bot joining (`ArjunPlays is Ready!`).
+
+## Keep it awake (UptimeRobot)
+
+1. Create a free account at https://uptimerobot.com
+2. **Add New Monitor** → type **HTTP(s)** → monitoring interval **5 minutes**
+3. URL: your Render service URL, e.g. `https://mine-afk.onrender.com`
+4. Save. The pings keep the free instance from spinning down.
+
+## Notes
+
+- `BOT_VERSION=26.1` is set in `render.yaml` because the bot libraries do not
+  have protocol data for the server's 26.3 yet; ViaVersion handles the
+  translation.
+- `BOT_NIGHT_SLEEP=false` keeps the bot connected all night.
+- Changing the in-game name later: update `BOT_USERNAME` in Render env vars
+  (and the Aternos whitelist).

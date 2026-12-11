@@ -1,0 +1,7 @@
+{
+  "serverHost": "your-server.aternos.me",
+  "serverPort": 25565,
+  "botUsername": "ArjunPlays",
+  "botChunk": 2,
+  "nightSleep": false
+}

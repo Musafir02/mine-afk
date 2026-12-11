@@ -1,0 +1,22 @@
+services:
+  - type: web
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: BOT_HOST
+        sync: false
+      - key: BOT_PORT
+        sync: false
+      - key: BOT_USERNAME
+        value: "ArjunPlays"
+      - key: BOT_CHUNK
+        value: "2"
+      - key: BOT_NIGHT_SLEEP
+        value: "false"
+      - key: BOT_VERSION
+        value: "26.1"
